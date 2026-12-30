@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {"case_id": "ready-first", "frame_id": "frame-01", "target": "Ready", "transcript": ["Ready", "Pending"], "image": "screens/ready-first.png", "expected": {"status": "matched", "option_index": 0}},
+    {"case_id": "ready-swapped", "frame_id": "frame-02", "target": "Ready", "transcript": ["Pending", "Ready"], "image": "screens/ready-swapped.png", "expected": {"status": "matched", "option_index": 1}},
+    {"case_id": "case-folding", "frame_id": "frame-03", "target": "ready", "transcript": ["READY", "Pending"], "image": "screens/case-folding.png", "expected": {"status": "matched", "option_index": 0}},
+    {"case_id": "ordered-identifier", "frame_id": "frame-04", "target": "Batch 10", "transcript": ["Batch 01", "Batch 10"], "image": "screens/ordered-identifier.png", "expected": {"status": "matched", "option_index": 1}},
+    {"case_id": "negative-label", "frame_id": "frame-05", "target": "Unavailable", "transcript": ["Available", "Unavailable"], "image": "screens/negative-label.png", "expected": {"status": "matched", "option_index": 1}},
+    {"case_id": "two-word-label", "frame_id": "frame-06", "target": "IN REVIEW", "transcript": ["In Review", "Approved"], "image": "screens/two-word-label.png", "expected": {"status": "matched", "option_index": 0}},
+    {"case_id": "no-target", "frame_id": "frame-07", "target": "Ready", "transcript": ["Pending", "Archived"], "image": "screens/no-target.png", "expected": {"status": "no_match", "option_index": null}},
+    {"case_id": "no-substring", "frame_id": "frame-08", "target": "Ready", "transcript": ["Not Ready", "Pending"], "image": "screens/no-substring.png", "expected": {"status": "no_match", "option_index": null}},
+    {"case_id": "duplicate-label", "frame_id": "frame-09", "target": "Ready", "transcript": ["Ready", "Ready"], "image": "screens/duplicate-label.png", "expected": {"status": "ambiguous", "option_index": null}},
+    {"case_id": "normalized-duplicate", "frame_id": "frame-10", "target": "Ready", "transcript": ["Ready", "READY"], "image": "screens/normalized-duplicate.png", "expected": {"status": "ambiguous", "option_index": null}},
+    {"case_id": "missing-option", "frame_id": "frame-11", "target": "Ready", "transcript": ["", "Ready"], "image": "screens/missing-option.png", "expected": {"status": "unreadable", "option_index": null}},
+    {"case_id": "repeated-frame", "frame_id": "frame-01", "target": "Ready", "transcript": ["Ready", "Pending"], "image": "screens/ready-first.png", "expected": {"status": "duplicate_frame", "option_index": null}}
+  ]
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ui-ocr-replay"
+version = "0.1.0"
+description = "Offline replay of OCR-driven decisions on synthetic UI fixtures"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ocr = ["Pillow>=10", "rapidocr-onnxruntime==1.4.4"]
+
+[project.scripts]
+ui-ocr-replay = "ui_ocr_replay.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

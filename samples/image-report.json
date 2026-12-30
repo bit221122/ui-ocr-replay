@@ -1,0 +1,204 @@
+{
+  "mode": "image",
+  "manifest_sha256": "58e42720c9eec1020698f95c8102507d8700962a6dace82df9b893360146ab8a",
+  "cases": 12,
+  "passed": 12,
+  "status_counts": {
+    "ambiguous": 2,
+    "duplicate_frame": 1,
+    "matched": 6,
+    "no_match": 2,
+    "unreadable": 1
+  },
+  "results": [
+    {
+      "case_id": "ready-first",
+      "frame_id": "frame-01",
+      "target": "Ready",
+      "recognized_options": [
+        "Ready",
+        "Pending"
+      ],
+      "status": "matched",
+      "suggested_option_index": 0,
+      "expected": {
+        "status": "matched",
+        "option_index": 0
+      },
+      "passed": true
+    },
+    {
+      "case_id": "ready-swapped",
+      "frame_id": "frame-02",
+      "target": "Ready",
+      "recognized_options": [
+        "Pending",
+        "Ready"
+      ],
+      "status": "matched",
+      "suggested_option_index": 1,
+      "expected": {
+        "status": "matched",
+        "option_index": 1
+      },
+      "passed": true
+    },
+    {
+      "case_id": "case-folding",
+      "frame_id": "frame-03",
+      "target": "ready",
+      "recognized_options": [
+        "READY",
+        "Pending"
+      ],
+      "status": "matched",
+      "suggested_option_index": 0,
+      "expected": {
+        "status": "matched",
+        "option_index": 0
+      },
+      "passed": true
+    },
+    {
+      "case_id": "ordered-identifier",
+      "frame_id": "frame-04",
+      "target": "Batch 10",
+      "recognized_options": [
+        "Batch 01",
+        "Batch 10"
+      ],
+      "status": "matched",
+      "suggested_option_index": 1,
+      "expected": {
+        "status": "matched",
+        "option_index": 1
+      },
+      "passed": true
+    },
+    {
+      "case_id": "negative-label",
+      "frame_id": "frame-05",
+      "target": "Unavailable",
+      "recognized_options": [
+        "Available",
+        "Unavailable"
+      ],
+      "status": "matched",
+      "suggested_option_index": 1,
+      "expected": {
+        "status": "matched",
+        "option_index": 1
+      },
+      "passed": true
+    },
+    {
+      "case_id": "two-word-label",
+      "frame_id": "frame-06",
+      "target": "IN REVIEW",
+      "recognized_options": [
+        "In Review",
+        "Approved"
+      ],
+      "status": "matched",
+      "suggested_option_index": 0,
+      "expected": {
+        "status": "matched",
+        "option_index": 0
+      },
+      "passed": true
+    },
+    {
+      "case_id": "no-target",
+      "frame_id": "frame-07",
+      "target": "Ready",
+      "recognized_options": [
+        "Pending",
+        "Archived"
+      ],
+      "status": "no_match",
+      "suggested_option_index": null,
+      "expected": {
+        "status": "no_match",
+        "option_index": null
+      },
+      "passed": true
+    },
+    {
+      "case_id": "no-substring",
+      "frame_id": "frame-08",
+      "target": "Ready",
+      "recognized_options": [
+        "Not Ready",
+        "Pending"
+      ],
+      "status": "no_match",
+      "suggested_option_index": null,
+      "expected": {
+        "status": "no_match",
+        "option_index": null
+      },
+      "passed": true
+    },
+    {
+      "case_id": "duplicate-label",
+      "frame_id": "frame-09",
+      "target": "Ready",
+      "recognized_options": [
+        "Ready",
+        "Ready"
+      ],
+      "status": "ambiguous",
+      "suggested_option_index": null,
+      "expected": {
+        "status": "ambiguous",
+        "option_index": null
+      },
+      "passed": true
+    },
+    {
+      "case_id": "normalized-duplicate",
+      "frame_id": "frame-10",
+      "target": "Ready",
+      "recognized_options": [
+        "Ready",
+        "READY"
+      ],
+      "status": "ambiguous",
+      "suggested_option_index": null,
+      "expected": {
+        "status": "ambiguous",
+        "option_index": null
+      },
+      "passed": true
+    },
+    {
+      "case_id": "missing-option",
+      "frame_id": "frame-11",
+      "target": "Ready",
+      "recognized_options": [
+        "",
+        "Ready"
+      ],
+      "status": "unreadable",
+      "suggested_option_index": null,
+      "expected": {
+        "status": "unreadable",
+        "option_index": null
+      },
+      "passed": true
+    },
+    {
+      "case_id": "repeated-frame",
+      "frame_id": "frame-01",
+      "target": "Ready",
+      "recognized_options": null,
+      "status": "duplicate_frame",
+      "suggested_option_index": null,
+      "expected": {
+        "status": "duplicate_frame",
+        "option_index": null
+      },
+      "passed": true
+    }
+  ]
+}
