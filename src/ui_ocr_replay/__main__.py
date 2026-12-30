@@ -30,7 +30,7 @@ def main() -> int:
         body = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.report:
             args.report.parent.mkdir(parents=True, exist_ok=True)
-            args.report.write_text(body, encoding="utf-8")
+            args.report.write_text(body, encoding="utf-8", newline="\n")
             print(f"{result['passed']}/{result['cases']} cases passed. Report: {args.report}")
         else:
             print(body, end="")
